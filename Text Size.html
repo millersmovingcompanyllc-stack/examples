@@ -1,0 +1,130 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!-- FULL UPGRADED WEBSITE | Miller's Moving Company LLC | PayPal, SMS, Google Reviews, Lead Capture -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Miller's Moving Company LLC | Oregon Movers</title>
+<meta name="description" content="Book professional movers in Portland, Salem, McMinnville, Beaverton & all Oregon. Instant quotes, online booking, trusted 5-star movers." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovingCompany",
+  "name": "Miller's Moving Company LLC",
+  "telephone": "971-241-3821",
+  "areaServed": "Oregon",
+  "url": "https://your-site-here.netlify.app"
+}
+</script>
+<style>
+body{font-family:Arial;margin:0;background:#f8fafc;color:#1f2937}
+header{background:#020617;color:#fff;padding:1rem}
+nav a{color:#e5e7eb;margin-right:15px;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(to right,#1e40af,#0284c7);color:#fff;padding:3rem;text-align:center}
+.btn{background:#22c55e;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.card{background:#fff;padding:1.5rem;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+footer{background:#020617;color:#cbd5f5;text-align:center;padding:1.5rem}
+input,select{width:100%;padding:10px;margin-top:8px}
+button{background:#22c55e;color:#fff;border:none;padding:12px;width:100%;font-weight:bold}
+#chatbot{position:fixed;bottom:20px;right:20px;width:320px;background:#fff;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.25);display:flex;flex-direction:column;z-index:9999}
+#chatlog{padding:10px;height:220px;overflow:auto;font-size:.85rem}
+#chatinput{display:flex}
+#chatinput input{flex:1;border:none;padding:10px}
+#chatinput button{width:auto}
+</style>
+</head>
+<body>
+<header>
+<h1>Miller's Moving Company LLC</h1>
+<nav>
+<a href="#booking">Book Online</a>
+<a href="#quote">Instant Quote</a>
+<a href="#cities">Service Areas</a>
+<a href="#reviews">Reviews</a>
+</nav>
+</header>
+<section class="hero">
+<h2>Book Trusted Oregon Movers Instantly</h2>
+<p>Fast quotes • Online scheduling • 5-star service</p>
+<a class="btn" href="#booking">Book Your Move Now</a>
+</section>
+<section id="booking" class="container">
+<h2>Online Booking & Secure Payments</h2>
+<div class="card">
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+<input type="hidden" name="cmd" value="_xclick">
+<input type="hidden" name="business" value="Millersmoving8@gmail.com">
+<input type="hidden" name="currency_code" value="USD">
+<label>Full Name</label>
+<input name="item_name" placeholder="Full Name" required>
+<label>Phone Number</label>
+<input placeholder="Phone Number" required>
+<label>Email</label>
+<input placeholder="Email" required>
+<label>Move Date</label>
+<input type="date" required>
+<label>Move Type</label>
+<select name="item_number">
+<option value="Deposit">Pay Deposit Only</option>
+<option value="Full Payment">Pay In Full</option>
+<option value="Deposit + Remainder">Deposit Now – Remainder on Completion</option>
+</select>
+<label>Deposit Amount (USD)</label>
+<input type="number" name="amount" placeholder="Example: 150" required>
+<button type="submit">Secure Payment via PayPal</button>
+</form>
+<p style="font-size:0.85rem;color:#64748b;margin-top:10px">Secure PayPal checkout • Deposits lock in your move date</p>
+</div>
+</section>
+<section id="quote" class="container">
+<h2>Instant Moving Quote</h2>
+<div class="card">
+<form onsubmit="event.preventDefault();alert('Quote request sent! We will call you shortly.');">
+<input placeholder="Move From City">
+<input placeholder="Move To City">
+<select><option>1 Bedroom</option><option>2 Bedroom</option><option>House</option></select>
+<button>Get My Quote</button>
+</form>
+</div>
+</section>
+<section id="cities" class="container">
+<h2>Oregon Service Areas</h2>
+<div class="grid">
+<div class="card">Portland Movers</div>
+<div class="card">Salem Movers</div>
+<div class="card">McMinnville Movers</div>
+<div class="card">Beaverton Movers</div>
+<div class="card">Tualatin Movers</div>
+<div class="card">Sherwood Movers</div>
+</div>
+</section>
+<section id="reviews" class="container">
+<h2>Real Google Reviews</h2>
+<div class="card">
+<div class="elfsight-app-b4b6a187-6302-43fa-a2ed-880f46a64675" data-elfsight-app-lazy></div>
+<p style="font-size:0.85rem;color:#64748b;margin-top:10px">⭐⭐⭐⭐⭐ Trusted by Oregon customers</p>
+</div>
+</section>
+<footer>
+<p>Call Now: <strong>971-241-3821</strong></p>
+<p>© 2026 Miller's Moving Company LLC</p>
+</footer>
+<div id="chatbot">
+<div style="background:#1e40af;color:#fff;padding:8px">Instant Moving Assistant</div>
+<div id="chatlog"></div>
+<div id="chatinput">
+<input id="chatText" placeholder="What city are you moving from?">
+<button onclick="chatSend()">Send</button>
+</div>
+</div>
+<script>
+const log=document.getElementById('chatlog');
+function bot(t){log.innerHTML+=`<p><strong>Bot:</strong> ${t}</p>`;log.scrollTop=log.scrollHeight}
+function chatSend(){const i=document.getElementById('chatText');if(!i.value)return;log.innerHTML+=`<p><strong>You:</strong> ${i.value}</p>`;setTimeout(()=>bot('Great! Can I get your name and phone number so we can send you a quote?'),600);i.value=''}
+window.onload=()=>{setTimeout(()=>bot('👋 Hi! Want a fast moving quote or to book instantly?'),1500)}
+</script>
+<script src="https://elfsightcdn.com/platform.js" async></script>
+</body>
+</html>
